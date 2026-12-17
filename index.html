@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050505">
+  <title>WizzLabs — Jithin Rishi</title>
+  <link rel="icon" type="image/svg+xml" href="/wizz.svg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="museum" class="waking">
+  <button id="skip">Skip &nbsp; ›</button>
+  <button id="stick" aria-label="Drag to walk"><span></span></button>
+  <canvas aria-label="Museum walkway. Drag to look, Q to toggle mouse lock, R to recenter, WASD or arrows to walk, Space to jump, E to interact."></canvas>
+  <button id="recenter" hidden aria-keyshortcuts="R" title="Recenter view (R)">◎ &nbsp; Center view</button>
+  <header>
+    <button class="brand" id="home" aria-label="WizzLabs, back to arrival"><img src="/wizz.svg" alt="">WIZZLABS</button>
+    <nav><button><i>01</i> Entrance</button><button><i>02</i> Showcase</button><button><i>03</i> Lab</button></nav>
+    <button id="fullscreen" hidden aria-label="Enter fullscreen" aria-pressed="false"><svg width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M1 7V1H7M11 1H17V7M17 11V17H11M7 17H1V11"/></svg></button>
+    <button id="sound" aria-label="Ambient sound" aria-pressed="false"><svg width="20" height="20" stroke="currentColor"><path d="M2 7v6m4-9v12m4-15v18m4-14v10m4-8v6" stroke-width="1.5"/></svg></button>
+  </header>
+  <footer>
+    <section><small id="number">00 / Exterior</small><h1>The Arrival</h1></section>
+    <div class="actions"><button id="prev" hidden aria-label="Previous stop">←</button><button id="action" disabled>Loading museum</button><button id="next" hidden></button></div>
+    <aside>WASD <span>Move</span> Space <span>Jump</span><br>Drag <span>Look</span> E <span>Interact</span><br><b id="lock-key">Q <span>Lock</span></b></aside><button id="archive" hidden>R&amp;D · XenoX ↗</button>
+  </footer>
+  <div id="reticle" hidden aria-hidden="true"></div>
+  <div id="lock-status" role="status" hidden></div>
+  <div id="hint" hidden></div>
+  <dialog aria-labelledby="title"><button id="close" aria-label="Close">×</button><article></article></dialog>
+</div>
+<main hidden>
+  <div id="rotate">↻ &nbsp; Rotate to landscape to explore the 3D WizzLabs Museum</div>
+  <div class="mast"><b class="brand"><img src="/wizz.svg" alt="">WIZZLABS</b><a href="#contact">Contact ↘</a></div>
+  <section class="intro">
+    <small>01 / About me</small>
+    <h1>Jithin Rishi</h1>
+    <p id="intro-copy"></p>
+    <blockquote></blockquote>
+    <div class="process"></div>
+    <svg class="facade" viewBox="0 0 360 200" aria-hidden="true">
+      <defs>
+        <pattern id="grain" width="4" height="5" patternUnits="userSpaceOnUse"><path d="M0 0V5" stroke="#eae6df" opacity=".17"/></pattern>
+        <linearGradient id="tone" x2="0" y2="1"><stop stop-color="#414447"/><stop offset="1" stop-color="#121316"/></linearGradient>
+        <radialGradient id="lit"><stop stop-color="#f59e0b" stop-opacity=".35"/><stop offset="1" stop-color="#050505" stop-opacity="0"/></radialGradient>
+      </defs>
+      <defs>
+        <pattern id="grid" width="14" height="15" patternUnits="userSpaceOnUse"><path d="M0 15V0H14" fill="none" stroke="#0b0c0f" stroke-width="2.4"/></pattern>
+        <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#30343c"/><stop offset=".7" stop-color="#af8459"/><stop offset="1" stop-color="#44352a"/></linearGradient>
+      </defs>
+      <path d="M107 155V23L180 53L253 23V155Z" fill="url(#glass)" stroke="#343435" stroke-width="5"/>
+      <path d="M107 155V23L180 53L253 23V155Z" fill="url(#grid)"/>
+      <path d="M20 155V108L140 69V155ZM220 155V69L340 108V155Z" fill="url(#glass)" stroke="#373839" stroke-width="6"/>
+      <path d="M20 155V108L140 69V155ZM220 155V69L340 108V155Z" fill="url(#grid)"/>
+      <path d="M16 105L143 64M217 64L344 105M104 19L180 49L256 19" fill="none" stroke="#aba195"/>
+      <path fill="#121316" d="M134 90H226V109H134Z"/>
+      <text x="181" y="103" fill="#ffd8a8" text-anchor="middle" font-size="9" letter-spacing="2">WIZZLABS</text>
+      <path fill="#17110e" stroke="#f59e0b" d="M150 158V109H210V158M180 109V158"/>
+      <path fill="#242322" d="M150 158H210L286 200H74z"/>
+      <ellipse cx="180" cy="154" rx="112" ry="43" fill="url(#lit)"/>
+      <path stroke="#ffd8a8" opacity=".7" d="M150 158L74 200M210 158L286 200"/>
+      <path stroke="#050505" d="M180 158V200M130 169H230M102 185H258"/>
+    </svg>
+  </section>
+  <section id="showcase"><small>02 / Showcase</small><div id="projects"></div>
+    <h3>Skills &amp; tools</h3>
+    <p>AI systems &nbsp;·&nbsp; Hardware &nbsp;·&nbsp; Interactive 3D<br>JavaScript &nbsp;·&nbsp; Three.js &nbsp;·&nbsp; WebGL</p>
+  </section>
+  <section id="contact"></section>
+</main>
+<script type="module" src="/main.js"></script>
+</body>
+</html>

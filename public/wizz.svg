@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="hood" x2=".3" y2="1">
+      <stop stop-color="#55545a"/><stop offset=".55" stop-color="#27272e"/><stop offset="1" stop-color="#101115"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop stop-color="#ffa326" stop-opacity=".85"/><stop offset="1" stop-color="#ff830d" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path d="M32 4C15 4 7 14 4 33 1 52 10 59 32 59S63 52 60 33C57 14 49 4 32 4Z" fill="url(#hood)" stroke="#ffce88" stroke-width="3"/>
+  <path d="M32 15Q13 15 10 37Q8 54 32 54T54 37Q51 15 32 15Z" fill="#090a0d" stroke="#71645b" stroke-width="1.5"/>
+  <path d="M19 24Q31 14 45 24Q32 20 19 24" fill="#54535d"/>
+  <g fill="url(#glow)"><ellipse cx="23" cy="36" rx="11" ry="15"/><ellipse cx="41" cy="36" rx="11" ry="15"/></g>
+  <path d="M23 31v10m18-10v10" fill="none" stroke="#ffbf58" stroke-linecap="round" stroke-width="7"/>
+</svg>

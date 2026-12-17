@@ -1,0 +1,122 @@
+export const profile = {
+  email: 'wizzbot.offi@gmail.com',
+  discord: 'wizz_bot',
+  links: { GitHub: 'https://github.com/WizzLabs', Reddit: 'https://www.reddit.com/user/Extra_Zone3810/' }
+}
+const github=profile.links.GitHub+'/'
+const v2={
+  name:'WizzBot V2', status:'SHIPPED',
+  intro:'The completed V2 desk robot uses an ESP8266 and Arduino with Adafruit IO for real-time control from the web.',
+  stack:'ESP8266 · Arduino · Adafruit IO',
+  links:{'GitHub (V2)':github+'WizzBotv2'}
+}
+const v3={
+  name:'WizzBot V3', status:'IN PRODUCTION',
+  intro:'A battery-powered, 3D-printed edge robot built around an ESP32-S3 with 16 MB flash and 8 MB PSRAM. The design includes I2S audio, time-of-flight ranging and a 6-axis IMU. On-device voice and text-to-speech are planned.',
+  stack:'ESP32-S3 (N16R8) · C · Arduino · I2S · INMP441 · MAX98357A · VL53L0X · MPU6050'
+}
+export const projects=[
+  {
+    name:'Nocturnal AI', status:'SHIPPED · LIVE',
+    intro:'A full-stack AI assistant routes requests to CHAT, SEARCH or CLARIFY. Flash, Insight, Abyss and Auto modes control inference. It supports cached Tavily live search, vision and client-side voice input and output. Supabase row-level security isolates user data, and AES-256-GCM encrypts user-supplied API keys (BYOK).',
+    stack:'Node.js · Express 5 · NVIDIA NIM · Tavily · Supabase · AES-256-GCM',
+    lines:['Full-stack AI assistant','CHAT · SEARCH · CLARIFY','Flash · Insight · Abyss · Auto','Cached Tavily search','Vision · Voice I/O','Supabase RLS · BYOK'],
+    tools:['Node.js · Express 5','NVIDIA NIM','Tavily','Supabase','AES-256-GCM'],
+    links:{'Live Landing':'https://nocturnal-app.vercel.app/','Live App':'https://nocturnal-app.onrender.com/',GitHub:github+'nocturnal-app'}
+  },
+  {
+    name:'WizzBot', status:'V2 SHIPPED · V3 IN PRODUCTION',
+    versions:[v2,v3],
+    stack:'ESP32-S3 (N16R8) · ESP8266 · C · Arduino · I2S · INMP441 · MAX98357A · VL53L0X · MPU6050 · Adafruit IO',
+    lines:['V2 · Web control','ESP8266 · Adafruit IO','V3 · 3D-printed deskbot','16 MB flash · 8 MB PSRAM','I2S · ToF · 6-axis IMU','Voice & TTS planned'],
+    tools:['ESP32-S3 (N16R8)','ESP8266 · C · Arduino','I2S · INMP441','MAX98357A','VL53L0X · MPU6050','Adafruit IO'],
+    links:v2.links
+  },
+  {
+    name:'Neural Reflex',status:'SHIPPED · LIVE',
+    intro:'A minimalist browser game that measures reaction time to the millisecond. It automatically tracks personal bests and treats names on the global leaderboard as case-insensitive.',
+    stack:'JavaScript · HTML5 · CSS · Supabase',
+    lines:['Browser reaction game','Millisecond timing','Automatic personal bests','Global leaderboard','Case-insensitive names'],
+    tools:['JavaScript','HTML5','CSS','Supabase'],
+    links:{'Play Live':'https://neuralreflex.vercel.app/',GitHub:github+'Neural-Reflex'}
+  },
+  {
+    name:'File Organizer',status:'SHIPPED',
+    intro:'A dependency-free Windows desktop utility that scans files on multiple threads, sorts extensions into 13 categories and previews moves without changing any files.',
+    stack:'C++17 · Win32 API · Multi-threaded',tools:['C++17','Win32 API','Multi-threaded'],links:{GitHub:github+'File-Organizer'},
+    lines:['Desktop file utility','Dependency-free','13 extension categories','Preview before moving']
+  }
+]
+export const research={
+    name:'XenoX',status:'IN PRODUCTION',
+    intro:'A JARVIS-style personal AI assistant for Windows, Linux and macOS. Current work focuses on updates and stability.',
+    platforms:'Windows · Linux · macOS',
+    lines:['Personal desktop AI','JARVIS-style assistant','Updates and stability refinements']
+  }
+export const editorial=[projects[0],v2,projects[2],projects[3],research,v3]
+export function specs(p){
+  const description=p.versions?p.versions.map(v=>`<p><b>${v.name}</b> — ${v.intro}</p>`).join(''):`<p>${p.intro}</p>`
+  const links=Object.entries(p.links||{}).map(([label,url])=>
+    `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('')
+  return `<div class="status">${p.status}</div>${description}
+    <p class="stack"><b>${p.stack?'Skills &amp; tools':'Platforms'}</b> ${p.stack||p.platforms}</p>
+    <div class="project-links">${links}</div>`
+}
+export const introduction=[
+  'The creator behind Wizz — engineering AI systems,',
+  'embedded hardware, and interactive web worlds.'
+]
+export const philosophy='I build things to understand them, and break them to understand them better.'
+export const processLine='IDEA → BUILD → BREAK → DEBUG → LEARN → BUILD AGAIN'
+
+const questions=[
+  ['Who is behind the mask?', "I'm Jithin Rishi—the creator behind Wizz and WizzLabs. I prefer staying low-key online and letting the builds speak first, so this hooded bot is how I show up."],
+  ['What drives you to build?', 'Pure curiosity. I love taking ideas apart just to see how software, intelligence, and physical hardware actually work underneath—and putting them back together in cooler ways.'],
+  ['What are you exploring right now?', "Pushing edge hardware on WizzBot V3, refining cross-platform desktop intelligence with XenoX, and experimenting with interactive 3D worlds like the one you're standing in."],
+  ['How can we connect?', `Always down to talk engineering, wild ideas, or collaborations. You can reach me directly at ${profile.email} or check my repos on GitHub.`]
+]
+function copyButton(label,value){
+  return `<button class="copy" aria-label="Copy ${label}">${label==='Discord'?'Discord ':''}<span>${value}</span><strong aria-live="polite">Copy</strong></button>`
+}
+const contactLinks=`<div class="links">
+  ${copyButton('email',profile.email)}
+  ${copyButton('Discord',profile.discord)}
+  ${Object.entries(profile.links).map(([label,url])=>
+    `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}<span>↗</span></a>`).join('')}
+</div>`
+
+export function dialogue(){
+  return `<div class="dialogue">
+    <h2 id="title"><img src="/wizz.svg" alt="">Jithin Rishi <span>· The human behind Wizz</span></h2>
+    <div class="conversation">
+      <div class="answers" aria-live="polite">
+        ${questions.map(([,answer],i)=>`<div ${i?'hidden':''}><p>${answer}</p>
+          ${i===3?contactLinks:''}
+        </div>`).join('')}
+      </div>
+      <div class="choices" role="group" aria-label="Ask Wizz">
+        ${questions.map(([text],i)=>`<button aria-pressed="${i===0}"><i aria-hidden="true">0${i+1}</i>${text}</button>`).join('')}
+      </div>
+    </div>
+  </div>`
+}
+export function contact(modal=false){
+  return `<small>03 / The Lab${modal?' · Contact &amp; links':''}</small><h2${modal?' id="title"':''}>Jithin Rishi</h2>
+    <p>Creator of Wizz &amp; WizzLabs</p>
+    ${contactLinks}`
+}
+export function diagram(index){
+  const orbits = Array.from({length:9},(_,i)=>`<ellipse cx="70" cy="70" rx="59" ry="26" transform="rotate(${i*20} 70 70)"/>`).join('')
+  return `<svg class="diagram" viewBox="0 0 140 140" fill="none" stroke="currentColor" aria-hidden="true">
+    <path stroke-dasharray="2 5" opacity=".45" d="M0 70H140M70 0V140"/>
+    ${index===3 ? '<path d="M13 111V33H53L66 48H126V111ZM13 111L24 59H136L126 111M37 72H52V84H37ZM61 72H76V84H61ZM85 72H100V84H85ZM37 91H52V103H37ZM61 91H76V103H61ZM85 91H100V103H85Z"/>' : index===2 ? '<circle cx="70" cy="70" r="55"/><circle cx="70" cy="70" r="42"/><circle cx="70" cy="70" r="24"/><path stroke-width="3" d="M1 70H42L51 56L63 100L74 27L87 81L96 70H139"/>' : index===0 ? orbits+'<path d="M70 45L95 70 70 95 45 70zM70 45V95M45 70H95"/>' :
+    `<g transform="rotate(-7 70 70)">
+      <rect x="20" y="24" width="100" height="69" rx="20"/>
+      <rect x="25" y="29" width="90" height="59" rx="16"/>
+      <rect x="30" y="34" width="80" height="49" rx="13"/>
+      <path d="M54 53V64M86 53V64" stroke-width="6" stroke-linecap="round"/>
+      <path d="M60 70Q70 78 80 70"/></g>
+      <path d="M60 95V107H80V93M37 112V120Q70 134 103 120V112"/>
+      <ellipse cx="70" cy="112" rx="33" ry="6"/>`}
+  </svg>`
+}
