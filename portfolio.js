@@ -48,11 +48,12 @@ export const projects=[
   }
 ]
 export const research={
-    name:'XenoX',status:'IN PRODUCTION',
-    intro:'A JARVIS-style personal AI assistant for Windows, Linux and macOS. Current work focuses on updates and stability.',
-    platforms:'Windows · Linux · macOS',
-    lines:['Personal desktop AI','JARVIS-style assistant','Updates and stability refinements']
-  }
+  name:'XenoX',status:'PUBLIC PRE-RELEASE · v0.1.0',
+  intro:'Talk or type with Gemini Live to ask about a document, understand what’s on screen or automate desktop tasks. Review permissions on your computer and pair a phone over local Wi-Fi without an account.',
+  platforms:'Windows · macOS · Linux',
+  lines:['Voice and text with Gemini Live','Desktop automation · Phone control'],
+  links:{Downloads:'https://xenox-desktop.pages.dev/', 'GitHub Releases':github+'XenoX-Desktop-Assistant/releases', 'Source':github+'XenoX-Desktop-Assistant'}
+}
 export const editorial=[projects[0],v2,projects[2],projects[3],research,v3]
 export function specs(p){
   const description=p.versions?p.versions.map(v=>`<p><b>${v.name}</b> — ${v.intro}</p>`).join(''):`<p>${p.intro}</p>`
@@ -72,7 +73,7 @@ export const processLine='IDEA → BUILD → BREAK → DEBUG → LEARN → BUILD
 const questions=[
   ['Who is behind the mask?', "I'm Jithin Rishi—the creator behind Wizz and WizzLabs. I prefer staying low-key online and letting the builds speak first, so this hooded bot is how I show up."],
   ['What drives you to build?', 'Pure curiosity. I love taking ideas apart just to see how software, intelligence, and physical hardware actually work underneath—and putting them back together in cooler ways.'],
-  ['What are you exploring right now?', "Pushing edge hardware on WizzBot V3, refining cross-platform desktop intelligence with XenoX, and experimenting with interactive 3D worlds like the one you're standing in."],
+  ['What are you exploring right now?', "I've published XenoX for Windows, macOS and Linux. Now I'm pushing edge hardware on WizzBot V3 and experimenting with interactive 3D worlds like this one."],
   ['How can we connect?', `Always down to talk engineering, wild ideas, or collaborations. You can reach me directly at ${profile.email} or check my repos on GitHub.`]
 ]
 function copyButton(label,value){

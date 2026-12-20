@@ -144,7 +144,7 @@ export function museum(scene,labels,camera){
     scene.add(artifacts[index])
   })
 
-  // A single illuminated R&D preview in the left alcove.
+  // A single illuminated desktop exhibit in the left alcove.
   block(black,archiveX-.32,3.4,-25,.4,7,22)
   function wallSign(txt,y,w,h,font){
     sign(txt,archiveX+.19,y,aisleZ,w,h,'#ffe0ac',font).rotation.y=Math.PI/2
@@ -152,9 +152,9 @@ export function museum(scene,labels,camera){
   block(side,archiveX,2.24,aisleZ,.3,3.65,6.62)
   for(const y of [.46,4.04])block(brass,archiveX+.16,y,aisleZ,.04,.07,6.64)
   block(light,archiveX+.17,3.97,aisleZ,.04,.025,6.6)
-  wallSign('R&D   /   '+research.status,3.5,5.6,.32)
+  wallSign(research.status,3.5,5.6,.32)
   wallSign(research.name,2.76,5,.95,'Georgia')
-  wallSign('JARVIS-style personal desktop assistant',1.98,5.96,.34)
+  wallSign(research.lines[0],1.98,5.96,.34)
   wallSign(research.lines.at(-1),1.49,5.5,.29)
   wallSign(research.platforms,.89,5.5,.28)
   lamp(aisleZ,3.9,15,archiveX+2)

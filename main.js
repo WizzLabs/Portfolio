@@ -7,7 +7,7 @@ $('.intro blockquote').textContent=philosophy
 $('.intro .process').textContent=processLine
 $('#projects').innerHTML = editorial.map((p,i)=>{
   const illustration=[0,1,2,3,undefined,1][i]
-  return `${i===4?'<small class="archive-label">In production</small>':''}
+  return `${i===5?'<small class="archive-label">In production</small>':''}
     <article>
       <div class="heading"><h2>${p.name}</h2>${illustration===undefined?'':diagram(illustration)}</div>
       ${specs(p)}

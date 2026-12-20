@@ -24,7 +24,7 @@ try {
   assert.doesNotMatch(await page.textContent('main'),/at 16\b|16-year-old/i)
   assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').some(e=>/\/(viewer-|three-)/.test(e.name))),false)
   assert.equal(await page.locator('#projects article').count(),6)
-  assert.equal(await page.locator('#projects a').count(),7)
+  assert.equal(await page.locator('#projects a').count(),10)
   assert.deepEqual(await page.locator('#projects h2').allTextContents(),['Nocturnal AI','WizzBot V2','Neural Reflex','File Organizer','XenoX','WizzBot V3'])
   await shot('portrait')
   async function checkContacts(root){
@@ -83,7 +83,7 @@ try {
   await stop('#prev','orbit')
   await checkModal('Nocturnal AI',3)
   await stop('#archive','archive')
-  await checkModal('XenoX',0,[500,270])
+  await checkModal('XenoX',3,[500,270])
   await page.click('#prev')
   await stop('#next','bot2')
   await stop('#next','reflex')

@@ -113,7 +113,7 @@ export function createViewer(){
   function inspect(p){
     if(!p)return openPanel(contact(true))
     const index=projects.indexOf(p)
-    const tag=index>=0?'Showcase / Exhibit 0'+(index+1):'R&D / Preview'
+    const tag=index>=0?'Showcase / Exhibit 0'+(index+1):'Showcase / Desktop'
     openPanel(`${index>=0?diagram(index):''}<small>${tag}</small><h2 id="title">${p.name}</h2>
       ${specs(p)}
       ${index>=0?`<button class="advance">${forward[index+3]} →</button>`:''}`)
@@ -347,7 +347,7 @@ export function createViewer(){
   function showRoom(index){
     room=index
     $('footer h1').textContent=archiveView?'XenoX':rooms[room]
-    $('#number').textContent=archiveView?'R&D / In production':numbers[room]
+    $('#number').textContent=archiveView?'02 / Desktop':numbers[room]
     $('#action').textContent=archiveView?'Inspect XenoX':actions[room]
     $('#action').disabled=false
     $('#prev').hidden=room<2
