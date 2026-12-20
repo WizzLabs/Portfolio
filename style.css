@@ -263,3 +263,8 @@ main h3{font:30px Georgia;margin:32px 0 12px}
  dialog .project-index b{font-size:16px}
  dialog .project-index span{font-size:11px}
 }
+@media(min-width:971px) and (max-width:1320px) and (min-height:541px){
+  footer h1{font-size:3.25vw}
+  .actions{gap:7px}
+  #action,#next{padding-inline:12px}
+}

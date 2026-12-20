@@ -101,3 +101,33 @@ export function organizer(){
   }
   return folder
 }
+
+export function xenoxOrb(){
+  const orb=new T.Group()
+  part(orb,new T.IcosahedronGeometry(.61,2),wire)
+  const rings=[]
+  for(let i=0;i<9;i++){
+    const ring=part(orb,new T.TorusGeometry(.8,.012,6,72),luminous)
+    ring.rotation.x=Math.PI/2
+    rings.push(ring)
+  }
+  orb.userData.tick=t=>{
+    orb.children[0].rotation.y=t*.0007
+    orb.rotation.z=.32*Math.sin(t*.001)
+    rings.forEach((ring,i)=>{
+      const y=(i-4)*.19
+      ring.position.y=y
+      ring.scale.setScalar(Math.sqrt(1-y*y)*(1+.1*Math.sin(t*.003+i)))
+    })
+  }
+  return orb
+}
+
+export function equalizer(){
+  const group=new T.Group()
+  const bars=Array.from({length:25},(_,i)=>part(group,new T.BoxGeometry(.052,1,.08),luminous,(i-12)*.095))
+  group.userData.tick=t=>bars.forEach((bar,i)=>{
+    bar.scale.y=.12+(1.5-Math.abs(i-12)*.09)*(.5+.5*Math.sin(i*.83+t*.004))**2
+  })
+  return group
+}

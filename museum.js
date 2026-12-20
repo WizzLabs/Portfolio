@@ -1,8 +1,8 @@
 import * as T from 'three'
 import {materials, texture} from './materials.js'
 import {atmosphere as createAtmosphere} from './atmosphere.js'
-import {deskbot, nocturnal, reflex, organizer} from './artifacts.js'
-import {projects,research,introduction,philosophy,processLine} from './portfolio.js'
+import {deskbot, nocturnal, reflex, equalizer, xenoxOrb, organizer} from './artifacts.js'
+import {projects,sideProjects,introduction,philosophy,processLine} from './portfolio.js'
 import {lab} from './lab.js'
 
 export const stations=projects.map((_,i)=>(i-(projects.length-1)/2)*10)
@@ -82,7 +82,7 @@ export function museum(scene,labels,camera){
     block(glass,x,3.63,-33,1.9,.72,.045)
     for(const dx of [-.72,.72])block(brass,x+dx,5.38,-33,.022,2.84,.022)
     block(brass,x,3.27,-33,1.9,.038,.065)
-    sign(s<0?'← XENOX':'LAB →',x,3.62,-32.96,1.65,.21)
+    sign(s<0?'← PLAY':'LAB →',x,3.62,-32.96,1.65,.21)
     block(black,x,.95,-33,1.6,.16,3.2)
     for(const dz of [-1,1])block(side,x,.44,-33+dz,1.24,.88,.14)
     block(light,x,.86,-33,1.51,.03,3.1)
@@ -116,7 +116,7 @@ export function museum(scene,labels,camera){
     block(brass,x,6.47,-25,.035,.055,22)
   }
   for(let z=-1;z>=-13;z-=3)block(side,0,6.56,z,9,.46,.36)
-  const artifacts=[nocturnal(),deskbot(),reflex(),organizer()]
+  const artifacts=[nocturnal(),deskbot(),xenoxOrb(),organizer()]
   stations.forEach((center,index)=>{
     const p=projects[index],z=labZ
     mesh(new T.CylinderGeometry(.24,.205,.34,24),black,center,6.65,z)
@@ -144,20 +144,29 @@ export function museum(scene,labels,camera){
     scene.add(artifacts[index])
   })
 
-  // A single illuminated desktop exhibit in the left alcove.
+  // Facing west, screen-right points toward negative Z.
   block(black,archiveX-.32,3.4,-25,.4,7,22)
-  function wallSign(txt,y,w,h,font){
-    sign(txt,archiveX+.19,y,aisleZ,w,h,'#ffe0ac',font).rotation.y=Math.PI/2
-  }
-  block(side,archiveX,2.24,aisleZ,.3,3.65,6.62)
-  for(const y of [.46,4.04])block(brass,archiveX+.16,y,aisleZ,.04,.07,6.64)
-  block(light,archiveX+.17,3.97,aisleZ,.04,.025,6.6)
-  wallSign(research.status,3.5,5.6,.32)
-  wallSign(research.name,2.76,5,.95,'Georgia')
-  wallSign(research.lines[0],1.98,5.96,.34)
-  wallSign(research.lines.at(-1),1.49,5.5,.29)
-  wallSign(research.platforms,.89,5.5,.28)
-  lamp(aisleZ,3.9,15,archiveX+2)
+  const sideArt=[equalizer(),reflex()]
+  sideProjects.forEach((project,i)=>{
+    const z=aisleZ+(i===0?2.65:-2.65)
+    function label(txt,y,w,h,font){
+      sign(txt,archiveX+.19,y,z,w,h,'#ffe0ac',font).rotation.y=Math.PI/2
+    }
+    block(side,archiveX,2.48,z,.3,4.1,5.02)
+    for(const y of [.46,4.5])block(brass,archiveX+.16,y,z,.04,.06,5.02)
+    block(light,archiveX+.17,4.44,z,.04,.025,5)
+    label(project.status,4.05,3,.23)
+    label(project.name,3.48,4.45,.69,'Georgia')
+    label(i?'Millisecond reaction game':'Spatial sound lab',1.27,4,.29)
+    label('INSPECT   ↗',.81,2,.21)
+    const mount=new T.Group()
+    mount.rotation.y=Math.PI/2
+    mount.position.set(archiveX+.47,2.28,z)
+    mount.scale.setScalar(.73)
+    mount.add(sideArt[i])
+    scene.add(mount)
+    lamp(z,3.9,9,archiveX+2)
+  })
 
   // Right wing. Rotate the lab's local -Z viewing direction onto world +X.
   for(const z of [-18.5,-33.5])block(side,22,3.4,z,.56,6.8,9)
@@ -198,5 +207,5 @@ export function museum(scene,labels,camera){
     scene.add(a)
   }
   const atmosphere=createAtmosphere(scene,camera,stations,labZ,deskX,aisleZ,slate.roughnessMap)
-  return {artifacts,doors,monitor,wizz,atmosphere,updateLab}
+  return {artifacts,sideArt,doors,monitor,wizz,atmosphere,updateLab}
 }

@@ -8,7 +8,7 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js'
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js'
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js'
 import {museum,stations,labZ,aisleZ,deskX,archiveX} from './museum.js'
-import {catalog,projectIndex,dialogue,contact,projects,diagram,research,specs} from './portfolio.js'
+import {catalog,projectIndex,dialogue,contact,projects,diagram,sideProjects,specs} from './portfolio.js'
 
 const $=s=>document.querySelector(s)
 const {smoothstep}=T.MathUtils
@@ -33,7 +33,7 @@ export function createViewer(){
   const camera=new T.PerspectiveCamera(56,1,.045,120)
   scene.background=new T.Color(0x8291a1)
   labels.fog=scene.fog=new T.FogExp2(0x8395a6,.033)
-  const {artifacts,doors,monitor,wizz,atmosphere,updateLab}=museum(scene,labels,camera)
+  const {artifacts,sideArt,doors,monitor,wizz,atmosphere,updateLab}=museum(scene,labels,camera)
   const composer=new EffectComposer(renderer)
   composer.addPass(new RenderPass(scene,camera))
   const bloom=new UnrealBloomPass(new T.Vector2(1,1),.105,.22,.48)
@@ -100,7 +100,7 @@ export function createViewer(){
   $('#home').onclick=()=>jump(0)
   nav.forEach((button,i)=>button.onclick=()=>jump([1,2,desk][i]))
   $('#prev').onclick=()=>jump(archiveView?3:room-1)
-  $('#next').onclick=()=>jump(room+1)
+  $('#next').onclick=()=>archiveView?inspect(sideProjects[1]):jump(room+1)
   $('#archive').onclick=()=>jump(3,true)
   function openPanel(html){
     unlock()
@@ -127,19 +127,26 @@ export function createViewer(){
   function inspect(p){
     if(!p)return openPanel(contact(true))
     const index=projects.indexOf(p)
-    const tag=index>=0?'Showcase / Exhibit 0'+(index+1):'Showcase / Desktop'
-    openPanel(`${index>=0?diagram(index):''}<small>${tag}</small><h2 id="title">${p.name}</h2>
+    const tag=index>=0?'Showcase / Exhibit 0'+(index+1):'Showcase / Music & Games'
+    const art=catalog.find(item=>item.project===p)?.art
+    openPanel(`${art===undefined?'':diagram(art)}<small>${tag}</small><h2 id="title">${p.name}</h2>
       ${specs(p)}
       ${index>=0?`<button class="advance">${forward[index+3]} →</button>`:''}`)
     const advance=$('.advance')
     if(advance)advance.onclick=()=>{dialog.close();jump(index+4)}
   }
   function interact(){
-    if(archiveView){inspect(research);return}
+    if(archiveView){
+      aimAt(hover?.x??innerWidth/2,hover?.y??innerHeight/2)
+      const point=ray.ray.intersectPlane(new T.Plane(new T.Vector3(1,0,0),-archiveX),new T.Vector3())
+      inspect(sideProjects[point&&point.z<aisleZ-.1?1:0])
+      return
+    }
     if(room<3){jump(room+1);return}
     inspect(projects[room-3])
   }
   $('#action').onclick=()=>{
+    if(archiveView)return inspect(sideProjects[0])
     if(room===0)onEnter()
     interact()
   }
@@ -323,8 +330,8 @@ export function createViewer(){
         if(target==='contact')openPanel(contact(true))
         else talk()
       }else if(pos.z<-13&&ray.ray.intersectPlane(new T.Plane(new T.Vector3(1,0,0),-archiveX),hit)
-        &&Math.abs(hit.z-aisleZ)<3.6&&hit.y>=.4&&hit.y<4){
-        if(archiveView)inspect(research)
+        &&Math.abs(hit.z-aisleZ)<5.2&&hit.y>=.4&&hit.y<4.55){
+        if(archiveView||pos.x< -12)inspect(sideProjects[hit.z<aisleZ?1:0])
         else jump(3,true)
       }else if(pos.x<21.7&&pos.z<-12&&ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,0,1),-labZ),hit)&&hit.y>=0&&hit.y<=6.8){
         const i=stations.findIndex(x=>Math.abs(hit.x-x)<4.8)
@@ -360,14 +367,14 @@ export function createViewer(){
 
   function showRoom(index){
     room=index
-    $('footer h1').textContent=archiveView?'XenoX':rooms[room]
-    $('#number').textContent=archiveView?'02 / Desktop':numbers[room]
-    $('#action').textContent=archiveView?'Inspect XenoX':actions[room]
+    $('footer h1').textContent=archiveView?'Music & Games':rooms[room]
+    $('#number').textContent=archiveView?'02 / Showcase':numbers[room]
+    $('#action').textContent=archiveView?'Resonance':actions[room]
     $('#action').disabled=false
     $('#prev').hidden=room<2
     $('#prev').setAttribute('aria-label','Back to '+(archiveView?'Nocturnal AI':stopNames[room-1]))
-    $('#next').hidden=archiveView||!forward[room]
-    $('#next').textContent=forward[room]?forward[room]+' →':''
+    $('#next').hidden=!archiveView&&!forward[room]
+    $('#next').textContent=archiveView?'Neural Reflex ↗':forward[room]?forward[room]+' →':''
     $('#archive').hidden=archiveView||room<2||room>lastStation
     nav.forEach((button,i)=>button.classList.toggle('active',i+1===Math.min(room===desk?3:2,room)))
   }
@@ -415,6 +422,7 @@ export function createViewer(){
     artifacts[1].rotation.y=Math.sin(now*.00069)*.52
     artifacts[3].userData.tick(now)
     artifacts[2].userData.tick(now)
+    sideArt.forEach(art=>art.userData.tick(now))
     artifacts.forEach((artifact,i)=>artifact.position.y=2.14+.055*Math.sin(now*.002+i))
     composer.render(dt)
     updateHover(now)

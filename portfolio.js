@@ -15,7 +15,7 @@ const v3={
   intro:'A battery-powered, 3D-printed edge robot built around an ESP32-S3 with 16 MB flash and 8 MB PSRAM. The design includes I2S audio, time-of-flight ranging and a 6-axis IMU. On-device voice and text-to-speech are planned.',
   stack:'ESP32-S3 (N16R8) · C · Arduino · I2S · INMP441 · MAX98357A · VL53L0X · MPU6050'
 }
-export const projects=[
+const [nocturnal,deskbot,reflex,organizer]=[
   {
     name:'Nocturnal AI', status:'SHIPPED · LIVE',
     intro:'A full-stack AI assistant routes requests to CHAT, SEARCH or CLARIFY. Flash, Insight, Abyss and Auto modes control inference. It supports cached Tavily live search, vision and client-side voice input and output. Supabase row-level security isolates user data, and AES-256-GCM encrypts user-supplied API keys (BYOK).',
@@ -47,11 +47,12 @@ export const projects=[
     lines:['Desktop file utility','Dependency-free','13 extension categories','Preview before moving']
   }
 ]
-export const research={
+const xenox={
   name:'XenoX',status:'PUBLIC PRE-RELEASE · v0.1.0',
   intro:'Talk or type with Gemini Live to ask about a document, understand what’s on screen or automate desktop tasks. Review permissions on your computer and pair a phone over local Wi-Fi without an account.',
   platforms:'Windows · macOS · Linux',
-  lines:['Voice and text with Gemini Live','Desktop automation · Phone control'],
+  lines:['Personal desktop AI','Voice and text','Screen and document Q&A','Permission-based actions','Local phone pairing'],
+  tools:['Gemini Live','Desktop automation','Local network','Windows · macOS · Linux'],
   links:{Downloads:'https://xenox-desktop.pages.dev/', 'GitHub Releases':github+'XenoX-Desktop-Assistant/releases', 'Source':github+'XenoX-Desktop-Assistant'}
 }
 const resonance={
@@ -60,13 +61,15 @@ const resonance={
   stack:'Three.js · Web Audio · AudioWorklet · Vite',
   links:{'Enter Resonance':'https://resonance3d.pages.dev/'}
 }
+export const projects=[nocturnal,deskbot,xenox,organizer]
+export const sideProjects=[resonance,reflex]
 // Index order is independent of the physical pedestal positions.
 export const catalog=[
   [resonance,'Spatial sound lab','resonance',4],
-  [research,'Desktop assistant','xenox'],
+  [xenox,'Desktop assistant','xenox'],
   [projects[0],'AI assistant','nocturnal',0],
   [projects[1],'Desk robot','wizzbot',1],
-  [projects[2],'Reaction game','reflex',2],
+  [sideProjects[1],'Reaction game','reflex',2],
   [projects[3],'Windows utility','organizer',3]
 ].map(([project,category,id,art])=>({project,category,id,art}))
 export const editorial=[...catalog.map(({project})=>project===projects[1]?v2:project),v3]
