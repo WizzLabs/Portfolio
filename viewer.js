@@ -8,7 +8,7 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js'
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js'
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js'
 import {museum,stations,labZ,aisleZ,deskX,archiveX} from './museum.js'
-import {dialogue,contact,projects,diagram,research,specs} from './portfolio.js'
+import {catalog,projectIndex,dialogue,contact,projects,diagram,research,specs} from './portfolio.js'
 
 const $=s=>document.querySelector(s)
 const {smoothstep}=T.MathUtils
@@ -107,8 +107,22 @@ export function createViewer(){
     clearHover()
     $('dialog article').innerHTML=html
     walker.reset();drag=null
-    dialog.showModal()
+    if(!dialog.open)dialog.showModal()
+    else $('#close').focus()
     dialog.scrollTop=0
+  }
+  const directory=$('#directory')
+  directory.disabled=false
+  directory.textContent='Projects · '+String(catalog.length).padStart(2,'0')
+  directory.onclick=showIndex
+  function showIndex(){
+    openPanel(`<small>WizzLabs / Index</small><h2 id="title">Projects</h2><div class="project-index">${projectIndex()}</div>`)
+    dialog.querySelectorAll('[data-item]').forEach(button=>button.onclick=()=>{
+      const {project,art,category}=catalog[button.dataset.item]
+      openPanel(`<button class="back-index">← All projects</button>${art===undefined?'':diagram(art)}
+        <small>${category}</small><h2 id="title">${project.name}</h2>${specs(project)}`)
+      $('.back-index').onclick=showIndex
+    })
   }
   function inspect(p){
     if(!p)return openPanel(contact(true))

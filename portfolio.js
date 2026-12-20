@@ -54,7 +54,29 @@ export const research={
   lines:['Voice and text with Gemini Live','Desktop automation · Phone control'],
   links:{Downloads:'https://xenox-desktop.pages.dev/', 'GitHub Releases':github+'XenoX-Desktop-Assistant/releases', 'Source':github+'XenoX-Desktop-Assistant'}
 }
-export const editorial=[projects[0],v2,projects[2],projects[3],research,v3]
+const resonance={
+  name:'Resonance',status:'SHIPPED · LIVE',
+  intro:'Step onto a 3D dance floor with a hooded DJ and 16 guests. Shape the music with spatial audio, bass and hall reverb, then switch between first and third person to dance.',
+  stack:'Three.js · Web Audio · AudioWorklet · Vite',
+  links:{'Enter Resonance':'https://resonance3d.pages.dev/'}
+}
+// Index order is independent of the physical pedestal positions.
+export const catalog=[
+  [resonance,'Spatial sound lab','resonance',4],
+  [research,'Desktop assistant','xenox'],
+  [projects[0],'AI assistant','nocturnal',0],
+  [projects[1],'Desk robot','wizzbot',1],
+  [projects[2],'Reaction game','reflex',2],
+  [projects[3],'Windows utility','organizer',3]
+].map(([project,category,id,art])=>({project,category,id,art}))
+export const editorial=[...catalog.map(({project})=>project===projects[1]?v2:project),v3]
+export function projectIndex(mobile=false){
+  return catalog.map(({project,category,id},i)=>{
+    const tag=mobile?'a':'button'
+    const target=mobile?'href="#'+id+'"':'data-item="'+i+'"'
+    return `<${tag} ${target}><i>${String(i+1).padStart(2,'0')}</i><b>${project.name}</b><span>${category}</span>→</${tag}>`
+  }).join('')
+}
 export function specs(p){
   const description=p.versions?p.versions.map(v=>`<p><b>${v.name}</b> — ${v.intro}</p>`).join(''):`<p>${p.intro}</p>`
   const links=Object.entries(p.links||{}).map(([label,url])=>
@@ -107,6 +129,7 @@ export function contact(modal=false){
     ${contactLinks}`
 }
 export function diagram(index){
+  if(index===4)return '<svg class="diagram" viewBox="0 0 140 140" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="70" cy="70" r="61" opacity=".4"/><circle cx="70" cy="70" r="51" stroke-dasharray="1 4"/><path stroke-width="4" stroke-linecap="round" d="M22 66v8M30 60v20M38 50v40M46 61v18M54 39v62M62 25v90M70 48v44M78 60v20M86 39v62M94 52v36M102 57v26M110 64v12M118 68v4"/></svg>'
   const orbits = Array.from({length:9},(_,i)=>`<ellipse cx="70" cy="70" rx="59" ry="26" transform="rotate(${i*20} 70 70)"/>`).join('')
   return `<svg class="diagram" viewBox="0 0 140 140" fill="none" stroke="currentColor" aria-hidden="true">
     <path stroke-dasharray="2 5" opacity=".45" d="M0 70H140M70 0V140"/>

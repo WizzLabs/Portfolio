@@ -167,7 +167,7 @@ main h3{font:30px Georgia;margin:32px 0 12px}
 }
 
 /* A shared edge and specular highlight keep controls legible over lit glass. */
-#museum :where(nav button,#sound,#fullscreen,#action,#prev,#next,#skip,#archive,#recenter,#hint,#lock-status,dialog,#close,.advance,.project-links a,.choices button){
+#museum :where(#directory,nav button,#sound,#fullscreen,#action,#prev,#next,#skip,#archive,#recenter,#hint,#lock-status,dialog,#close,.advance,.project-links a,.choices button){
   background:linear-gradient(175deg,#ffffff0b,transparent 43%),rgba(14,16,20,.56);
   -webkit-backdrop-filter:blur(18px) saturate(140%);
   backdrop-filter:blur(18px) saturate(140%);
@@ -233,3 +233,33 @@ main h3{font:30px Georgia;margin:32px 0 12px}
   .answers{font-size:16px;min-height:0}
 }
 
+
+#directory{padding:12px 16px;color:var(--brass);white-space:nowrap}
+#museum dialog:has(.project-index){width:min(560px,94vw)}
+.project-index{margin-top:20px;border-bottom:1px solid #ffc27640}
+.project-index>*{display:flex;align-items:center;width:100%;gap:12px;padding:14px 0;color:var(--brass);border-top:1px solid #ffc27640}
+.project-index b{font:20px Georgia;color:var(--bone)}
+.project-index span{margin-left:auto;font-size:13px;color:#c8c0b5}
+.project-index>*:is(:hover,:focus-visible) b,.back-index{color:var(--brass)}
+.back-index{display:block;margin-bottom:12px}
+#projects article{scroll-margin-top:12px}
+@media(max-width:970px){
+  header{gap:8px}
+  #directory{font-size:12px;padding:9px 11px}
+}
+@media(max-width:810px){#home{font-size:0;gap:0}nav i{display:none}}
+@media(max-width:660px){#directory{position:absolute;top:100%;left:0}#recenter{left:auto;right:4%}}
+@media(max-width:500px){
+ .project-index>*{gap:6px;padding:11px 0}
+ .project-index i{display:none}
+ .project-index b{font-size:clamp(15px,4.6vw,20px)}
+ .project-index span{font-size:11px}
+}
+@media(max-height:490px){
+ #museum dialog:has(.project-index){width:94vw}
+ dialog .project-index{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;margin-top:10px}
+ dialog .project-index>*{gap:6px}
+ dialog .project-index i{display:none}
+ dialog .project-index b{font-size:16px}
+ dialog .project-index span{font-size:11px}
+}

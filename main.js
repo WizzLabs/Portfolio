@@ -1,14 +1,15 @@
-import {editorial,contact,diagram,specs,introduction,philosophy,processLine} from './portfolio.js'
+import {catalog,projectIndex,editorial,contact,diagram,specs,introduction,philosophy,processLine} from './portfolio.js'
 import {exitFullscreen} from './experience.js'
 
 const $ = selector => document.querySelector(selector)
 $('#intro-copy').textContent=introduction.join(' ')
 $('.intro blockquote').textContent=philosophy
 $('.intro .process').textContent=processLine
+$('.project-index').innerHTML=projectIndex(true)
 $('#projects').innerHTML = editorial.map((p,i)=>{
-  const illustration=[0,1,2,3,undefined,1][i]
-  return `${i===5?'<small class="archive-label">In production</small>':''}
-    <article>
+  const illustration=i===catalog.length?1:catalog[i].art
+  return `${i===catalog.length?'<small class="archive-label">In production</small>':''}
+    <article id="${catalog[i]?.id??'wizzbot-v3'}">
       <div class="heading"><h2>${p.name}</h2>${illustration===undefined?'':diagram(illustration)}</div>
       ${specs(p)}
     </article>`
