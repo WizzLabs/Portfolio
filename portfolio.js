@@ -62,14 +62,21 @@ const resonance={
   links:{'Enter Resonance':'https://resonance3d.pages.dev/'}
 }
 export const projects=[nocturnal,deskbot,xenox,organizer]
-export const sideProjects=[resonance,reflex]
+const racing={
+  name:'Maltipilaer Kar Gaim',status:'SHIPPED · LIVE',
+  intro:'Race with up to six players on a fresh procedural circuit every round. Drift through monsoon mountains, cherry blossom forests and snowy passes. Arcade handling, dynamic weather, stunt ramps and nitro boosts shape each race. Serverless multiplayer brings everyone together for a cinematic victory sequence.',
+  stack:'TypeScript · Three.js · WebGPU · WebGL · Rapier · Trystero · WebRTC · Vite · Cloudflare Pages',
+  links:{'Play live':'https://kar-gaim.pages.dev/'}
+}
+export const sideProjects=[resonance,racing,reflex]
 // Index order is independent of the physical pedestal positions.
 export const catalog=[
+  [racing,'3D racing game','kar-gaim',5],
   [resonance,'Spatial sound lab','resonance',4],
   [xenox,'Desktop assistant','xenox'],
   [projects[0],'AI assistant','nocturnal',0],
   [projects[1],'Desk robot','wizzbot',1],
-  [sideProjects[1],'Reaction game','reflex',2],
+  [reflex,'Reaction game','reflex',2],
   [projects[3],'Windows utility','organizer',3]
 ].map(([project,category,id,art])=>({project,category,id,art}))
 export const editorial=[...catalog.map(({project})=>project===projects[1]?v2:project),v3]
@@ -132,6 +139,7 @@ export function contact(modal=false){
     ${contactLinks}`
 }
 export function diagram(index){
+  if(index===5)return '<svg class="diagram" viewBox="0 0 140 140" fill="none" stroke="currentColor" aria-hidden="true"><path d="M17 84Q9 58 33 42L84 16C112 5 137 41 114 61L93 78Q83 85 90 101C97 132 56 139 42 119Z" stroke-width="15" opacity=".25"/><path d="M17 84Q9 58 33 42L84 16C112 5 137 41 114 61L93 78Q83 85 90 101C97 132 56 139 42 119Z" stroke-dasharray="6 4" stroke-width="2"/><path d="M45 87V52L74 44V65L45 73M45 62L74 54M55 49V70M65 46V68" stroke-width="2"/></svg>'
   if(index===4)return '<svg class="diagram" viewBox="0 0 140 140" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="70" cy="70" r="61" opacity=".4"/><circle cx="70" cy="70" r="51" stroke-dasharray="1 4"/><path stroke-width="4" stroke-linecap="round" d="M22 66v8M30 60v20M38 50v40M46 61v18M54 39v62M62 25v90M70 48v44M78 60v20M86 39v62M94 52v36M102 57v26M110 64v12M118 68v4"/></svg>'
   const orbits = Array.from({length:9},(_,i)=>`<ellipse cx="70" cy="70" rx="59" ry="26" transform="rotate(${i*20} 70 70)"/>`).join('')
   return `<svg class="diagram" viewBox="0 0 140 140" fill="none" stroke="currentColor" aria-hidden="true">

@@ -100,7 +100,8 @@ export function createViewer(){
   $('#home').onclick=()=>jump(0)
   nav.forEach((button,i)=>button.onclick=()=>jump([1,2,desk][i]))
   $('#prev').onclick=()=>jump(archiveView?3:room-1)
-  $('#next').onclick=()=>archiveView?inspect(sideProjects[1]):jump(room+1)
+  $('#next').onclick=()=>archiveView?inspect(sideProjects[2]):jump(room+1)
+  $('#race').onclick=()=>inspect(sideProjects[1])
   $('#archive').onclick=()=>jump(3,true)
   function openPanel(html){
     unlock()
@@ -135,11 +136,14 @@ export function createViewer(){
     const advance=$('.advance')
     if(advance)advance.onclick=()=>{dialog.close();jump(index+4)}
   }
+  function wallProject(z){
+    return sideProjects[T.MathUtils.clamp(Math.round((aisleZ-z)/3.48)+1,0,2)]
+  }
   function interact(){
     if(archiveView){
       aimAt(hover?.x??innerWidth/2,hover?.y??innerHeight/2)
       const point=ray.ray.intersectPlane(new T.Plane(new T.Vector3(1,0,0),-archiveX),new T.Vector3())
-      inspect(sideProjects[point&&point.z<aisleZ-.1?1:0])
+      inspect(wallProject(point?.z??aisleZ))
       return
     }
     if(room<3){jump(room+1);return}
@@ -331,7 +335,7 @@ export function createViewer(){
         else talk()
       }else if(pos.z<-13&&ray.ray.intersectPlane(new T.Plane(new T.Vector3(1,0,0),-archiveX),hit)
         &&Math.abs(hit.z-aisleZ)<5.2&&hit.y>=.4&&hit.y<4.55){
-        if(archiveView||pos.x< -12)inspect(sideProjects[hit.z<aisleZ?1:0])
+        if(archiveView||pos.x< -12)inspect(wallProject(hit.z))
         else jump(3,true)
       }else if(pos.x<21.7&&pos.z<-12&&ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,0,1),-labZ),hit)&&hit.y>=0&&hit.y<=6.8){
         const i=stations.findIndex(x=>Math.abs(hit.x-x)<4.8)
@@ -375,6 +379,7 @@ export function createViewer(){
     $('#prev').setAttribute('aria-label','Back to '+(archiveView?'Nocturnal AI':stopNames[room-1]))
     $('#next').hidden=!archiveView&&!forward[room]
     $('#next').textContent=archiveView?'Neural Reflex ↗':forward[room]?forward[room]+' →':''
+    $('#race').hidden=!archiveView
     $('#archive').hidden=archiveView||room<2||room>lastStation
     nav.forEach((button,i)=>button.classList.toggle('active',i+1===Math.min(room===desk?3:2,room)))
   }

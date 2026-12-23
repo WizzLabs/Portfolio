@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {materials, texture} from './materials.js'
 import {atmosphere as createAtmosphere} from './atmosphere.js'
-import {deskbot, nocturnal, reflex, equalizer, xenoxOrb, organizer} from './artifacts.js'
+import {deskbot, nocturnal, reflex, equalizer, racer, xenoxOrb, organizer} from './artifacts.js'
 import {projects,sideProjects,introduction,philosophy,processLine} from './portfolio.js'
 import {lab} from './lab.js'
 
@@ -146,23 +146,26 @@ export function museum(scene,labels,camera){
 
   // Facing west, screen-right points toward negative Z.
   block(black,archiveX-.32,3.4,-25,.4,7,22)
-  const sideArt=[equalizer(),reflex()]
+  const sideArt=[equalizer(),racer(),reflex()]
   sideProjects.forEach((project,i)=>{
-    const z=aisleZ+(i===0?2.65:-2.65)
+    const z=aisleZ+(1-i)*3.48
     function label(txt,y,w,h,font){
       sign(txt,archiveX+.19,y,z,w,h,'#ffe0ac',font).rotation.y=Math.PI/2
     }
-    block(side,archiveX,2.48,z,.3,4.1,5.02)
+    block(side,archiveX,2.48,z,.3,4.1,3.31)
     for(const y of [.46,4.5])block(brass,archiveX+.16,y,z,.04,.06,5.02)
-    block(light,archiveX+.17,4.44,z,.04,.025,5)
+    block(light,archiveX+.17,4.44,z,.04,.025,3.3)
     label(project.status,4.05,3,.23)
-    label(project.name,3.48,4.45,.69,'Georgia')
-    label(i?'Millisecond reaction game':'Spatial sound lab',1.27,4,.29)
+    if(i===1){
+      label('Maltipilaer',3.64,2.8,.44,'Georgia')
+      label('Kar Gaim',3.22,2.6,.44,'Georgia')
+    }else label(project.name,3.48,3,.53,'Georgia')
+    label(['Spatial sound lab','3D racing · 1–6 players','Reaction game'][i],1.27,3,.24)
     label('INSPECT   ↗',.81,2,.21)
     const mount=new T.Group()
     mount.rotation.y=Math.PI/2
     mount.position.set(archiveX+.47,2.28,z)
-    mount.scale.setScalar(.73)
+    mount.scale.setScalar(i===1?.63:.73)
     mount.add(sideArt[i])
     scene.add(mount)
     lamp(z,3.9,9,archiveX+2)

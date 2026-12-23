@@ -131,3 +131,26 @@ export function equalizer(){
   })
   return group
 }
+
+export function racer(){
+  const car=new T.Group()
+  function panel(w,h,d,y,z){
+    const geo=new RoundedBoxGeometry(w,h,d,2,.08)
+    const shell=part(car,geo,tinted,0,y,z)
+    shell.add(new T.LineSegments(new T.EdgesGeometry(geo,18),contour))
+  }
+  panel(1.24,.36,2.35,0,0)
+  panel(.97,.38,1.15,.3,-.13)
+  panel(1.36,.07,.24,.35,-1)
+  for(const s of [-1,1]){
+    for(const z of [-.73,.73]){
+      const wheel=part(car,new T.TorusGeometry(.222,.054,8,32),luminous,s*.622,-.152,z)
+      wheel.rotation.y=Math.PI/2
+    }
+    part(car,new T.BoxGeometry(.33,.06,.04),luminous,s*.38,.062,1.18)
+    part(car,new T.BoxGeometry(.045,.2,.04),luminous,s*.43,.25,-1)
+  }
+  car.rotation.x=.37
+  car.userData.tick=t=>car.rotation.y=.62+.48*Math.sin(t*.0012)
+  return car
+}

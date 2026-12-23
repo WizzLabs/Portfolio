@@ -167,7 +167,7 @@ main h3{font:30px Georgia;margin:32px 0 12px}
 }
 
 /* A shared edge and specular highlight keep controls legible over lit glass. */
-#museum :where(#directory,nav button,#sound,#fullscreen,#action,#prev,#next,#skip,#archive,#recenter,#hint,#lock-status,dialog,#close,.advance,.project-links a,.choices button){
+#museum :where(#directory,#race,nav button,#sound,#fullscreen,#action,#prev,#next,#skip,#archive,#recenter,#hint,#lock-status,dialog,#close,.advance,.project-links a,.choices button){
   background:linear-gradient(175deg,#ffffff0b,transparent 43%),rgba(14,16,20,.56);
   -webkit-backdrop-filter:blur(18px) saturate(140%);
   backdrop-filter:blur(18px) saturate(140%);
@@ -268,3 +268,12 @@ main h3{font:30px Georgia;margin:32px 0 12px}
   .actions{gap:7px}
   #action,#next{padding-inline:12px}
 }
+
+#race{color:var(--brass);padding:18px 14px}
+footer:has(#race:not([hidden])) aside{display:none}
+footer:has(#race:not([hidden])) .actions{position:static;transform:none}
+@media(max-width:970px),(max-height:540px){#race{font-size:12px;padding:13px 10px}}
+@media(max-width:520px){#race{padding:12px 6px;font-size:11px}.actions:has(#race:not([hidden])){gap:3px}}
+@media(max-width:500px){.project-index a[href="#kar-gaim"] b{font-size:clamp(13px,4vw,18px)}}
+.heading h2{min-width:0;overflow-wrap:anywhere}
+@media(max-height:490px){dialog .project-index button{padding-block:8px}}
